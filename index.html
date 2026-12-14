@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#243522">
+<title>Время чудес — новогодние испытания</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#243522;--pine2:#304632;--wine:#78211e;--cream:#f6eee2;--paper:#fffaf2;--sage:#7b866e;--tan:#c3a17b;--ink:#293329;--muted:#77776c;--line:#e6d9c8;--gold:#e5bc66}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Nunito',sans-serif;font-size:17px;line-height:1.55;background-image:radial-gradient(#cbbba4 0.55px,transparent .55px);background-size:12px 12px}
+button{font:inherit;cursor:pointer;border:0} .shell{max-width:1120px;margin:auto;padding:20px}
+header{background:var(--pine);color:#fff8e9;border-radius:22px;padding:24px 28px;position:relative;overflow:hidden;box-shadow:0 12px 32px #26351f20}
+header:after{content:"✦  ✧  ❄  ✧  ✦";position:absolute;right:24px;top:14px;color:#d8c8a7;letter-spacing:13px;font-size:20px;opacity:.65}
+.brand{font-family:'Comfortaa',sans-serif;font-weight:700;font-size:clamp(26px,5vw,42px);letter-spacing:-1.5px;margin:0}.subtitle{color:#e3d8c6;margin:5px 0 0;font-size:16px}
+nav{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}.tab{background:#fffaf2;border:1px solid var(--line);padding:11px 18px;border-radius:999px;color:var(--pine);font-weight:800}.tab.active{background:var(--wine);color:white;border-color:var(--wine)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 7px 22px #48361a0a}.intro{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--wine);font-weight:900;font-size:12px}.h2{font-family:'Comfortaa',sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.25;color:var(--pine);margin:7px 0 10px}.lead{font-size:18px;color:#55594f;margin:0}.box-tease{min-height:180px;background:linear-gradient(145deg,#304b30,#1f3424);border-radius:17px;display:grid;place-items:center;position:relative;overflow:hidden;color:#f8e9c8}.box-tease img{width:142px;filter:drop-shadow(0 12px 10px #0007);animation:float 3s ease-in-out infinite}.box-tease:after{content:"✦";position:absolute;top:16px;right:28px;font-size:35px;color:#f1d18a}
+@keyframes float{50%{transform:translateY(-9px) rotate(2deg)}}
+.section-title{font-family:'Comfortaa',sans-serif;color:var(--pine);font-size:23px;margin:26px 0 13px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.game{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;transition:.18s;min-height:142px;color:var(--ink)}.game:hover{transform:translateY(-3px);border-color:var(--tan);box-shadow:0 8px 18px #3b2b1712}.game .emoji{font-size:27px}.game strong{display:block;color:var(--pine);font-size:17px;margin:6px 0 2px}.game small{color:var(--muted);font-size:14px}.game.done{border-color:#9ca98c;background:#f4f6ed}.pill{display:inline-block;background:#e8eddf;color:#40533c;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:900;margin-top:8px}
+.primary{background:var(--wine);color:white;border-radius:12px;padding:12px 20px;font-weight:900;box-shadow:0 4px 0 #531815}.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #531815}.secondary{background:#eae3d7;color:var(--pine);border-radius:12px;padding:11px 17px;font-weight:800}
+#play{margin-top:16px}.question{font-size:21px;font-weight:900;color:var(--pine);margin:12px 0 18px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{background:white;border:2px solid var(--line);padding:13px;border-radius:12px;text-align:left;font-weight:800;color:var(--ink)}.answer:hover{border-color:var(--sage)}.answer.correct{background:#e5efdc;border-color:#78946b}.answer.wrong{background:#f8e5e0;border-color:#bd7467}.feedback{font-weight:900;margin:12px 0;min-height:28px}
+.collection{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}.brawler{background:#fff;border:1px solid var(--line);border-radius:15px;text-align:center;padding:12px;overflow:hidden}.brawler img{height:130px;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 5px #0002)}.brawler strong{display:block;color:var(--pine)}.rarity{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1px}.empty{padding:30px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:#79786e;font-size:13px;padding:28px 10px}
+.overlay{display:none;position:fixed;inset:0;background:#111b17ed;z-index:10;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{width:min(540px,100%);min-height:480px;background:linear-gradient(160deg,#fff5df,#e8d7b8);border:5px solid #d6b66e;border-radius:24px;padding:25px;text-align:center;position:relative;overflow:hidden;box-shadow:0 25px 90px #0008}.modal h2{font-family:'Comfortaa';color:var(--pine);font-size:25px;margin:5px}.crate{width:210px;height:185px;margin:48px auto 28px;position:relative;filter:drop-shadow(0 18px 12px #50391c55);animation:shake 1.15s ease-in-out infinite}.crate .body{position:absolute;bottom:0;width:210px;height:130px;border:8px solid #7d3e1f;border-radius:18px 18px 25px 25px;background:linear-gradient(90deg,#9b552b,#d48b43 48%,#8d4825);box-shadow:inset 0 8px #f4c078}.crate .lid{position:absolute;top:14px;left:-9px;width:228px;height:65px;border:8px solid #7d3e1f;border-radius:17px;background:linear-gradient(90deg,#b96c36,#f1b85e 48%,#a65a2d);transform-origin:20% 90%;z-index:2;animation:lid 2.2s ease-in-out infinite}.crate .band{position:absolute;left:86px;top:12px;width:38px;height:165px;background:#f4d58c;border-left:5px solid #98632f;border-right:5px solid #98632f;z-index:3}.crate .star{position:absolute;z-index:4;left:84px;top:53px;color:#fff0b0;font-size:43px;text-shadow:0 0 15px #fff}
+@keyframes shake{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-5px) rotate(-2deg)}30%{transform:translateX(5px) rotate(2deg)}45%{transform:translateX(-7px) rotate(-2deg)}60%{transform:translateX(7px) rotate(2deg)}75%{transform:scale(1.05)}}
+@keyframes lid{0%,60%{transform:rotate(0) translateY(0)}75%,100%{transform:rotate(-30deg) translate(-12px,-38px)}}
+.modal.opening .crate{animation:burst .7s ease forwards}.modal.opening .lid{animation:lidOpen .7s forwards}
+@keyframes burst{to{transform:scale(1.7);opacity:0;filter:brightness(3)}}@keyframes lidOpen{to{transform:rotate(-60deg) translate(-30px,-70px)}}
+.reward{display:none;animation:reveal .8s cubic-bezier(.2,1.4,.4,1)}.reward img{height:230px;max-width:90%;object-fit:contain;filter:drop-shadow(0 12px 12px #3a2a1c55)}.reward .rarity{font-size:15px}.reward h2{font-size:32px;margin:4px}.reward p{margin:4px 0 18px}
+@keyframes reveal{from{transform:scale(.3) translateY(50px);opacity:0}to{transform:scale(1);opacity:1}}
+.spark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,#fff7c9aa,transparent 58%);animation:glow 1.5s infinite alternate}@keyframes glow{to{opacity:.35;transform:scale(1.2)}}
+@media(max-width:720px){.shell{padding:12px}.intro{grid-template-columns:1fr}.box-tease{min-height:130px}.box-tease img{width:110px}.games{grid-template-columns:repeat(2,1fr)}.panel{padding:18px}.answers{grid-template-columns:1fr}.game{min-height:128px;padding:13px}}
+@media(max-width:390px){.games{grid-template-columns:1fr 1fr}.game strong{font-size:15px}.game small{font-size:13px}}
+</style></head>
+<body><div class="shell">
+<header><h1 class="brand">Время чудес</h1><p class="subtitle">Новогодняя коллекция испытаний и сюрпризов</p></header>
+<nav><button class="tab active" data-tab="games">🎄 Мини-игры</button><button class="tab" data-tab="collection">⭐ Мои бойцы <span id="count">0</span></button></nav>
+<main id="gamesView">
+<section class="panel intro"><div><div class="eyebrow">Новогоднее приключение</div><h2 class="h2">Пройди испытание — открой мегаящик!</h2><p class="lead">Выбирай любую игру, решай задания и получай шанс пополнить свою коллекцию бойцов Brawl Stars. Никаких аккаунтов и соревнований — только игра и сюрпризы.</p></div><div class="box-tease"><div><div style="font-size:12px;letter-spacing:2px">ТВОЙ СЮРПРИЗ</div><div style="font-size:64px;line-height:1.1">🎁</div><div style="font-weight:900">MEGA BOX</div></div></div></section>
+<h2 class="section-title">Выбери испытание</h2><div class="games" id="gameGrid"></div>
+<section id="play" class="panel" hidden><div class="eyebrow" id="gameLabel">Испытание</div><h2 class="h2" id="gameTitle"></h2><div class="question" id="question"></div><div id="gameArea"></div><div class="feedback" id="feedback"></div><button class="secondary" id="backBtn">← К испытаниям</button></section>
+</main>
+<main id="collectionView" hidden><section class="panel"><div class="eyebrow">Твоя коллекция</div><h2 class="h2">Бойцы, которых ты открыл</h2><p class="lead">Все полученные бойцы сохраняются в памяти этого браузера на устройстве.</p><div style="height:16px"></div><div class="collection" id="collection"></div></section></main>
+<footer>Фан-проект для школьного новогоднего праздника. Не связан с Supercell и не является официальным продуктом Brawl Stars.</footer>
+</div>
+<div class="overlay" id="overlay"><div class="modal" id="modal"><div class="spark"></div><h2 id="modalTitle">МЕГАЯЩИК</h2><p id="modalText">Кажется, внутри что-то есть...</p><div class="crate" id="crate"><div class="lid"></div><div class="body"></div><div class="band"></div><div class="star">★</div></div><div class="reward" id="reward"><div class="rarity" id="rewardRarity"></div><img id="rewardImg" alt="Боец Brawl Stars"><h2 id="rewardName"></h2><p>Новый боец добавлен в твою коллекцию!</p><button class="primary" id="closeReward">Забрать бойца</button></div><button class="primary" id="openBox">ОТКРЫТЬ МЕГАЯЩИК</button></div></div>
+<script>
+const games=[
+['quiz','🧠','Новогодняя викторина','Проверь, как хорошо ты знаешь зимние праздники.'],
+['cipher','🔐','Секретный шифр','Расшифруй послание Деда Мороза.'],
+['sequence','🧩','Восстанови последовательность','Поставь события в правильный порядок.'],
+['memory','👀','Запомни всё','Запомни предметы и найди нужный.'],
+['pattern','🔎','Найди закономерность','Продолжи числовой ряд.'],
+['weight','⚖️','Вес подарка','Определи, какой подарок тяжелее.'],
+['safe','🔒','Взломай сейф','Подбери секретный код.'],
+['search','🎄','Секретная находка','Найди спрятанный новогодний символ.'],
+['detective','🕵️','Новогодний детектив','Разгадай маленькую праздничную тайну.'],
+['maze','❄️','Ледяной лабиринт','Выбери верную дорогу к выходу.'],
+['picture','🖼️','Восстанови картину','Собери праздничную последовательность.'],
+['riddle','🎅','Загадка Санты','Реши загадку из письма.'],
+['final','✨','Последний код','Финальное секретное испытание.']];
+const tasks={
+quiz:[['Какой месяц открывает календарную зиму?',['Декабрь','Январь','Февраль'],0],['Как называется вечер перед Рождеством?',['Сочельник','Масленица','Купалье'],0],['Какое дерево чаще всего украшают на Новый год?',['Берёзу','Ель','Иву'],1]],
+cipher:[['Если А=1, Б=2, В=3, то какое слово зашифровано: 13–6–20?',['ЛЁД','СНЕГ','МИР'],1],['Сдвинь каждую букву на одну назад: БМБ.',['АЛА','АКА','АМА'],0]],
+sequence:[['Расположи этапы: сначала нарядили ёлку, потом…',['зажгли гирлянду','купили ёлку','убрали игрушки'],0],['Что логичнее сделать первым?',['Завернуть подарок','Выбрать подарок','Положить под ёлку'],1]],
+memory:[['Запомни: шар, свеча, звезда, колокольчик. Какого предмета НЕ было?',['Звезда','Снежинка','Шар'],1],['Что было третьим: варежка, санки, фонарь, ёлка?',['Фонарь','Санки','Ёлка'],0]],
+pattern:[['Продолжи ряд: 2, 4, 8, 16, …',['18','24','32'],2],['Продолжи ряд: 5, 10, 15, 20, …',['25','30','35'],0]],
+weight:[['Что тяжелее?',['Килограмм пуха','Килограмм снега','Одинаково'],2],['На одной чаше 2 одинаковых коробки по 1 кг, на другой гиря 2 кг. Что тяжелее?',['Коробки','Гиря','Одинаково'],2]],
+safe:[['Код сейфа — число снежинок на двух окнах: 3 и 4. Какой код?',['34','43','7'],0],['У кода три цифры: 2, 0, 6. Какая комбинация верна?',['206','260','602'],0]],
+search:[['В праздничной комнате спрятан символ, который падает с неба зимой. Что ищем?',['Снежинка','Лист','Ракушка'],0]],
+detective:[['Следы ведут к окну, на подоконнике снег, а форточка открыта. Кто оставил следы?',['Гость с улицы','Кот в шкафу','Рыба'],0]],
+maze:[['Тропа A ведёт к тупику, B — к мосту, C — к выходу. Какую выбрать?',['A','B','C'],2]],
+picture:[['Какой элемент обычно находится на верхушке новогодней ёлки?',['Звезда','Валенок','Колокольчик'],0]],
+riddle:[['Зимой и летом одним цветом. Что это?',['Ёлка','Снеговик','Сугроб'],0]],
+final:[['Сложи цифры года 2026. Какое число получится?',['10','12','8'],0]]
+};
+const extraTasks={
+quiz:[['Как называется самая длинная ночь в году?',['Зимнее солнцестояние','Весеннее равноденствие','Летнее солнцестояние'],0],['Какой праздник отмечают в ночь с 31 декабря на 1 января?',['День рождения зимы','Новый год','Рождество'],1],['Как называется украшение из маленьких лампочек?',['Гирлянда','Мишура','Серпантин'],0]],
+cipher:[['Если А=1, Б=2, В=3, то код 19–15–13 — это…',['СОМ','ДОМ','ТОМ'],1],['Какое слово получится из букв Г, Ё, Л, А, К?',['ЁЛКА','КЛЁН','ГАЛЁК'],0]],
+sequence:[['Что обычно делают после того, как повесили игрушки на ёлку?',['Убирают ёлку','Включают гирлянду','Снимают украшения'],1],['Что логично сделать после упаковки подарка?',['Положить его под ёлку','Развернуть обратно','Убрать упаковку в магазин'],0]],
+memory:[['Запомни: мандарин, свеча, конёк, снежинка. Какого предмета не было?',['Мандарин','Фонарик','Снежинка'],1],['Запомни: красный шар, бант, звезда, колокольчик. Что было вторым?',['Бант','Звезда','Шар'],0]],
+pattern:[['Продолжи ряд: 3, 6, 9, 12, …',['14','15','18'],1],['Продолжи ряд: 1, 4, 9, 16, …',['20','24','25'],2]],
+weight:[['Что тяжелее: 500 г конфет или 0,5 кг конфет?',['500 г','0,5 кг','Одинаково'],2],['Коробка весит 1 кг. Сколько весят две такие коробки?',['1,5 кг','2 кг','3 кг'],1]],
+safe:[['Код — число дней в неделе, затем число времён года.',['74','47','78'],0],['Сейф открывается кодом из цифр 1, 2 и 3 по возрастанию.',['321','123','213'],1]],
+search:[['Какой предмет помогает Санте видеть дорогу в темноте?',['Фонарик','Ложка','Подушка'],0],['Что обычно кладут на верхушку ёлки?',['Звезду','Варежку','Чашку'],0]],
+detective:[['На полу мокрые следы, рядом снегоступы у двери. Откуда пришёл гость?',['С улицы','Из кухни','С чердака'],0],['На столе крошки и пустая тарелка с печеньем. Что произошло вероятнее всего?',['Кто-то съел печенье','Печенье выросло','Тарелка убежала'],0]],
+maze:[['Указатель: север — тупик, восток — мост, запад — старт. Куда идти к мосту?',['На север','На восток','На запад'],1],['Выход отмечен снежинкой. Какой путь выбрать, если А ведёт к стене, Б к выходу, В назад?',['А','Б','В'],1]],
+picture:[['Что обычно появляется на зимнем окне в мороз?',['Узоры','Листья','Цветы в горшке'],0],['Какой цвет чаще всего ассоциируется со снегом?',['Белый','Оранжевый','Фиолетовый'],0]],
+riddle:[['Без рук, без ног, а рисовать умеет на окне. Кто это?',['Мороз','Ветер','Снеговик'],0],['Висит на ёлке, блестит и переливается. Что это?',['Ёлочный шар','Сапог','Книга'],0]],
+final:[['Сколько месяцев в году?',['10','12','14'],1],['Какое число получится, если из 26 вычесть 8?',['18','16','20'],0]]
+};
+Object.keys(extraTasks).forEach(k=>tasks[k].push(...extraTasks[k]));
+const state={done:JSON.parse(localStorage.getItem('wc_done')||'[]'),collection:JSON.parse(localStorage.getItem('wc_collection')||'[]'),active:null,questions:[],questionIndex:0,task:null,answered:false,brawlers:[]};
+const grid=document.getElementById('gameGrid');
+function renderGames(){grid.innerHTML=games.map(g=>`<button class="game ${state.done.includes(g[0])?'done':''}" data-id="${g[0]}"><span class="emoji">${g[1]}</span><strong>${g[2]}</strong><small>${g[3]}</small><span class="pill">${state.done.includes(g[0])?'Пройдено ✓':'Открыть игру'}</span></button>`).join('');grid.querySelectorAll('.game').forEach(b=>b.onclick=()=>startGame(b.dataset.id))}
+function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(id){state.active=id;state.answered=false;state.questions=shuffle(tasks[id]);state.questionIndex=0;showQuestion();document.getElementById('play').hidden=false;document.getElementById('play').scrollIntoView({behavior:'smooth'})}
+function showQuestion(){const g=games.find(x=>x[0]===state.active);state.task=state.questions[state.questionIndex];document.getElementById('gameLabel').textContent='ВОПРОС '+(state.questionIndex+1)+' ИЗ '+state.questions.length;document.getElementById('gameTitle').textContent=g[2];document.getElementById('question').textContent=state.task[0];document.getElementById('feedback').textContent='';document.getElementById('gameArea').innerHTML='<div class="answers">'+state.task[1].map((a,i)=>`<button class="answer" data-i="${i}">${a}</button>`).join('')+'</div>';document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>answer(+b.dataset.i))}
+function answer(i){if(state.answered)return;const ok=i===state.task[2];document.querySelectorAll('.answer').forEach((b,j)=>{if(j===state.task[2])b.classList.add('correct');else if(j===i)b.classList.add('wrong');b.disabled=true});if(!ok){document.getElementById('feedback').textContent='Не совсем! Попробуй ещё раз — вопрос останется тем же.';const retry=document.createElement('button');retry.className='primary';retry.textContent='Повторить вопрос';retry.style.margin='0 0 14px';retry.onclick=()=>showQuestion();document.getElementById('gameArea').append(retry);return}state.answered=true;document.getElementById('feedback').textContent='Верно! Молодец!';setTimeout(()=>{state.questionIndex++;if(state.questionIndex<state.questions.length){state.answered=false;showQuestion()}else{if(!state.done.includes(state.active))state.done.push(state.active);localStorage.setItem('wc_done',JSON.stringify(state.done));renderGames();document.getElementById('feedback').textContent='Все вопросы пройдены! Твой мегаящик ждёт!';setTimeout(showBox,650)}},650)}
+document.getElementById('backBtn').onclick=()=>{document.getElementById('play').hidden=true;document.getElementById('play').scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('gamesView').hidden=b.dataset.tab!=='games';document.getElementById('collectionView').hidden=b.dataset.tab!=='collection';if(b.dataset.tab==='collection')renderCollection()});
+const CDN='https://cdn.brawlify.com';
+async function loadBrawlers(){try{const r=await fetch('https://api.brawlapi.com/v1/brawlers');const j=await r.json();state.brawlers=j.list||j.items||[];}catch(e){state.brawlers=[]}}
+function rarityOf(b){return (b.rarity&&b.rarity.name?b.rarity.name:b.rarity||'').toString().toLowerCase()}
+function modelUrl(b){return `${CDN}/brawlers/model/${b.id}.png`}
+function chooseBrawler(){const all=state.brawlers;if(!all.length)return {name:'Боец',rarity:'Мифический',img:'',id:0};const groups={mythic:all.filter(b=>rarityOf(b).includes('mythic')),legendary:all.filter(b=>rarityOf(b).includes('legendary')&&!rarityOf(b).includes('ultra')),ultra:all.filter(b=>rarityOf(b).includes('ultra'))};let roll=Math.random(),group=roll<.45?'mythic':roll<.80?'legendary':'ultra';let pool=groups[group];if(!pool.length)pool=groups.legendary.length?groups.legendary:groups.mythic;const b=pool[Math.floor(Math.random()*pool.length)];return {id:b.id,name:b.name,rarity:group==='ultra'?'Ультра-легендарный':group==='legendary'?'Легендарный':'Мифический',img:modelUrl(b),fallback:b.imageUrl||b.image||''}}
+function showBox(){document.getElementById('overlay').classList.add('show');document.getElementById('modal').classList.remove('opening');document.getElementById('crate').style.display='block';document.getElementById('reward').style.display='none';document.getElementById('openBox').style.display='inline-block';document.getElementById('modalTitle').textContent='МЕГАЯЩИК';document.getElementById('modalText').textContent='Нажми на кнопку и узнай, кто внутри!';}
+document.getElementById('openBox').onclick=async()=>{document.getElementById('openBox').style.display='none';document.getElementById('modalText').textContent='Ящик открывается…';document.getElementById('modal').classList.add('opening');if(!state.brawlers.length)await loadBrawlers();const b=chooseBrawler();setTimeout(()=>{document.getElementById('crate').style.display='none';document.getElementById('modalTitle').textContent='НОВАЯ НАГРАДА!';document.getElementById('modalText').textContent='Тебе выпал боец!';document.getElementById('rewardRarity').textContent=b.rarity;document.getElementById('rewardRarity').style.color=b.rarity.includes('Ультра')?'#8a43ba':b.rarity.includes('Легендар')?'#d18a20':'#a34cba';const im=document.getElementById('rewardImg');im.src=b.img;im.onerror=()=>{if(b.fallback)im.src=b.fallback};document.getElementById('rewardName').textContent=b.name;document.getElementById('reward').style.display='block';state.collection.unshift(b);localStorage.setItem('wc_collection',JSON.stringify(state.collection));document.getElementById('count').textContent=state.collection.length;},850)};
+document.getElementById('closeReward').onclick=()=>{document.getElementById('overlay').classList.remove('show');document.getElementById('play').hidden=true;document.getElementById('count').textContent=state.collection.length};
+function renderCollection(){document.getElementById('count').textContent=state.collection.length;const el=document.getElementById('collection');if(!state.collection.length){el.innerHTML='<div class="empty">Пока здесь пусто.<br>Пройди мини-игру и открой свой первый ящик! 🎁</div>';return}el.innerHTML=state.collection.map(b=>`<div class="brawler"><img src="${b.img||b.fallback||''}" onerror="this.style.display='none'" alt=""><div class="rarity">${b.rarity}</div><strong>${b.name}</strong></div>`).join('')}
+renderGames();document.getElementById('count').textContent=state.collection.length;loadBrawlers();
+</script></body></html>
